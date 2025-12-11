@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKY360 Solutions | Drone & DGPS Precision Surveying</title>
+    <style>
+        /* General Reset and Base Styles */
+        :root {
+            --primary-color: #004d99; /* Deep Blue for professionalism */
+            --secondary-color: #00b33c; /* Green for growth/precision */
+            --text-color: #333;
+            --light-bg: #f7f9fc;
+            --font-family: 'Arial', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            margin-bottom: 0.5em;
+            font-weight: 700;
+        }
+
+        h1 { font-size: 2.5em; color: var(--primary-color); }
+        h2 { font-size: 2em; margin-top: 1.5em; border-bottom: 2px solid var(--secondary-color); padding-bottom: 0.2em; }
+        h3 { font-size: 1.5em; color: var(--primary-color); margin-top: 1em; }
+        
+        p { margin-bottom: 1em; }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            padding: 1em 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px; /* Adjust height as needed */
+            margin-right: 10px;
+        }
+
+        .logo span {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Buttons/CTAs */
+        .cta-button {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-right: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .cta-primary {
+            background-color: var(--secondary-color);
+            color: white;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .cta-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .cta-primary:hover {
+            background-color: #00802b;
+            transform: translateY(-2px);
+        }
+
+        .cta-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+
+        /* Sections */
+        section {
+            padding: 40px 0;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: var(--light-bg);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #hero h1 {
+            font-size: 3em;
+            margin-bottom: 0.2em;
+        }
+
+        #hero p {
+            font-size: 1.3em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card strong {
+            color: var(--primary-color);
+            display: block;
+            margin-top: 5px;
+            font-size: 1.1em;
+        }
+        
+        /* Why Choose Us */
+        #why-us {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        #why-us h2 {
+            color: white;
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        #why-us blockquote {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-left: 5px solid var(--secondary-color);
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .advantage-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .advantage-list li {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Industries */
+        .industries-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .industries-list li {
+            background: var(--light-bg);
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+
+        /* Footer/Contact */
+        footer {
+            background-color: #222;
+            color: #ddd;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2em; }
+            #hero p { font-size: 1em; }
+            .cta-button { display: block; margin: 10px auto; }
+            
+            .logo span { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="logo.png" alt="SKY360 Solutions Logo">
+                <span>SKY360 Solutions</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h1>SKY360 Solutions: Precision Mapping from the Sky to the Ground.</h1>
+            <p>We deliver centimeter-level survey accuracy using advanced Drone Photogrammetry and DGPS technology. Faster data, smarter decisions for your project.</p>
+            <div>
+                <a href="#contact" class="cta-button cta-primary">[Get a Free Quote from SKY360]</a>
+                <a href="#" class="cta-button cta-secondary">[Explore SKY360 Solutions Projects]</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>Who We Are</h2>
+            <p><strong>SKY360 Solutions</strong> is a premier geospatial solutions provider bridging the gap between physical terrain and digital precision. By combining the aerial efficiency of <strong>UAVs (Unmanned Aerial Vehicles)</strong> with the ground-truth accuracy of <strong>DGPS (Differential Global Positioning Systems)</strong>, we provide surveyors, engineers, and developers with the data they need to build with confidence.</p>
+            <p><strong>Our Mission:</strong> To replace guesswork with verifiable data, reducing project timelines and costs for all clients partnering with **SKY360 Solutions**.</p>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2>Our Core Services</h2>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <h3>🚁 Aerial Drone Surveying</h3>
+                    <p>Capture high-resolution orthomosaics and 3D terrain models in a fraction of the time required for traditional methods.</p>
+                    <p><strong>Best for:</strong> Large-scale land mapping, progress monitoring, and volumetric analysis.</p>
+                    <p><strong>Output:</strong> Orthophotos, Point Clouds, Digital Elevation Models (DEM).</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>📍 DGPS Land Surveying</h3>
+                    <p>Ground-based precision using cutting-edge GNSS receivers to establish control points and verify boundaries with millimeter accuracy.</p>
+                    <p><strong>Best for:</strong> Boundary demarcation, construction layout, and road alignment.</p>
+                    <p><strong>Output:</strong> Contour maps, layout drawings, and boundary coordinates.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>🏗️ GIS & Data Processing</h3>
+                    <p>We don't just collect data; we make it usable. We process raw survey data into actionable CAD drawings and GIS layers.</p>
+                    <p><strong>Best for:</strong> Urban planning, asset management, and legal documentation.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us">
+        <div class="container">
+            <h2>Why Choose SKY360 Solutions?</h2>
+            
+            <blockquote>
+                <strong>The Hybrid Advantage:</strong> At SKY360 Solutions, we don't rely on just one tool. We use DGPS to establish Ground Control Points (GCPs) and Drones to map the area. This hybrid approach ensures the visual detail of a photo with the geometric accuracy of a traditional survey.
+            </blockquote>
+
+            <ul class="advantage-list">
+                <li>**Speed:** Survey 100+ acres in a single day compared to weeks with manual tools.</li>
+                <li>**Accuracy:** Achieve up to 1-3 cm relative accuracy.</li>
+                <li>**Safety:** Survey hazardous or inaccessible terrain without putting boots on the ground.</li>
+                <li>**Cost-Effective:** Reduce manpower and time on site, lowering overall project costs.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="industries">
+        <div class="container">
+            <h2>Industries We Serve</h2>
+            <ul class="industries-list">
+                <li>**Construction & Infrastructure:** Road planning, earthwork calculations, and site progress monitoring.</li>
+                <li>**Real Estate & Land Development:** Plotting, layout marking, and pre-purchase due diligence.</li>
+                <li>**Mining & Aggregates:** Stockpile volume estimation and quarry mapping.</li>
+                <li>**Agriculture:** Crop health monitoring and irrigation planning.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h3>Ready to map your next project with SKY360 Solutions?</h3>
+            <p>Let’s discuss how we can bring precision to your site.</p>
+            <p>
+                **Phone:** <a href="tel:[Insert Number]">[Insert Number]</a><br>
+                **Email:** <a href="mailto:[Insert Email]">[Insert Email]</a><br>
+                **Location:** [Insert City/Region]
+            </p>
+            <p style="margin-top: 20px; font-size: 0.8em;">&copy; 2025 SKY360 Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
